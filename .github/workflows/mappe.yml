@@ -1,0 +1,79 @@
+# Genera le mappe offline di Motango e le pubblica in una Release di questo repository.
+# Ogni tre mesi da solo, oppure a mano: Actions → «Mappe offline» → Run workflow.
+name: Mappe offline
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: Data del build Protomaps, AAAAMMGG (vuoto = ieri)
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 3 5 1,4,7,10 *'
+    - cron: '41 4 20 * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: mappe
+jobs:
+  # GitHub spegne gli orari dopo 60 giorni senza modifiche: una volta al mese si riconfermano.
+  attivo:
+    if: github.event.schedule == '41 4 20 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/mappe.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+  mappe:
+    if: github.event.schedule != '41 4 20 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      DATA_INPUT: ${{ inputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strumento pmtiles (versione fissa)
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/protomaps/go-pmtiles@v1.31.2
+          echo "PMTILES=$RUNNER_TEMP/bin/go-pmtiles" >> "$GITHUB_ENV"
+      - name: Data
+        run: |
+          data="${DATA_INPUT:-$(date -u -d yesterday +%Y%m%d)}"
+          [[ "$data" =~ ^[0-9]{8}$ ]] || { echo "Data non valida"; exit 2; }
+          echo "DATA=$data" >> "$GITHUB_ENV"
+      # Confini ISTAT da una versione fissa di openpolis: stesso risultato ogni volta.
+      - name: Confini delle regioni
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install -q shapely==2.2.0
+          curl -fsSL -o "$RUNNER_TEMP/limiti.geojson" https://raw.githubusercontent.com/openpolis/geojson-italy/ba3347df3a53352891109f8198c597a0273684c0/geojson/limits_IT_regions.geojson
+          echo "97e9dc4c8ddb83e1d32c9f75f2007f7410f233e465cb529c6f8cf6f5ac488b0f  $RUNNER_TEMP/limiti.geojson" | sha256sum -c
+          "$RUNNER_TEMP/py/bin/python" offline-maps/make_boundaries.py "$RUNNER_TEMP/limiti.geojson"
+          test "$(ls offline-maps/boundaries/*.geojson | wc -l)" -eq 20
+      - name: Ritaglia le regioni
+        run: |
+          BASE_URL="https://github.com/$REPO/releases/download/$DATA/" \
+            bash offline-maps/build_regions.sh "$DATA" "$RUNNER_TEMP/out"
+          test "$(ls "$RUNNER_TEMP"/out/*.pmtiles | wc -l)" -eq \
+            "$(node -p "require('./offline-maps/regions.json').regions.length")"
+      # Prima i file, per ultimo il manifest: l'app non vede mai un elenco che punta a file assenti.
+      - name: Pubblica i file
+        run: |
+          gh release view "$DATA" >/dev/null 2>&1 || gh release create "$DATA" --title "Mappe $DATA" \
+            --notes "Mappe offline per Motango. Dati © OpenStreetMap contributors, licenza ODbL 1.0; schema Protomaps."
+          gh release upload "$DATA" "$RUNNER_TEMP"/out/*.pmtiles --clobber
+      - name: Pubblica l'elenco
+        run: |
+          mkdir -p docs && cp "$RUNNER_TEMP/out/manifest.json" docs/manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          touch docs/.nojekyll
+          git add docs
+          git diff --cached --quiet || { git commit -m "Mappe $DATA"; git push; }
+      # Resta anche la versione precedente: chi sta scaricando finisce senza errori.
+      - name: Togli le versioni vecchie
+        run: |
+          gh release list --limit 50 --json tagName --jq '.[].tagName' | sort -r | tail -n +3 |
+            while read -r tag; do gh release delete "$tag" --cleanup-tag --yes; done
