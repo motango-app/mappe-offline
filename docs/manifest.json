@@ -1,0 +1,444 @@
+{
+ "format": 1,
+ "generated_at": "2026-12-28T14:53:38.976Z",
+ "data_date": "2026-12-27",
+ "source": "Protomaps basemap daily build 20261227 (dati OpenStreetMap)",
+ "attribution": "© OpenStreetMap",
+ "license": "ODbL-1.0",
+ "license_url": "https://www.openstreetmap.org/copyright",
+ "base_url": "https://github.com/motango-app/mappe-offline/releases/download/20261227/",
+ "regions": [
+  {
+   "id": "valle-d-aosta",
+   "name": "Valle d'Aosta",
+   "group": "italia",
+   "bbox": [
+    6.8,
+    45.46,
+    7.95,
+    45.99
+   ],
+   "file": "valle-d-aosta-20261227.pmtiles",
+   "version": "20261227",
+   "size": 24296739,
+   "sha256": "fb211102f4fedf8b3225d01e796f9555b57fabd2c6dd3b10983340d88820c067",
+   "maxzoom": 14
+  },
+  {
+   "id": "piemonte",
+   "name": "Piemonte",
+   "group": "italia",
+   "bbox": [
+    6.62,
+    44.06,
+    9.22,
+    46.47
+   ],
+   "file": "piemonte-20261227.pmtiles",
+   "version": "20261227",
+   "size": 188779263,
+   "sha256": "66ff423923bd4ae011b1d46ecfe29b5d2bc456a759f1cfaae48bf7da3b0b9a82",
+   "maxzoom": 14
+  },
+  {
+   "id": "liguria",
+   "name": "Liguria",
+   "group": "italia",
+   "bbox": [
+    7.49,
+    43.77,
+    10.08,
+    44.68
+   ],
+   "file": "liguria-20261227.pmtiles",
+   "version": "20261227",
+   "size": 57268486,
+   "sha256": "19d8025796b1b5dd7c3bce1a511cc219cb0e9205754b4a2795c2e78d25ace3fc",
+   "maxzoom": 14
+  },
+  {
+   "id": "lombardia",
+   "name": "Lombardia",
+   "group": "italia",
+   "bbox": [
+    8.49,
+    44.67,
+    11.43,
+    46.64
+   ],
+   "file": "lombardia-20261227.pmtiles",
+   "version": "20261227",
+   "size": 208516321,
+   "sha256": "c3cffc98b4108751487cfe0b91cd8838b43713b2d34a956f7c53beddb9adc6c4",
+   "maxzoom": 14
+  },
+  {
+   "id": "trentino-alto-adige",
+   "name": "Trentino-Alto Adige",
+   "group": "italia",
+   "bbox": [
+    10.38,
+    45.67,
+    12.48,
+    47.1
+   ],
+   "file": "trentino-alto-adige-20261227.pmtiles",
+   "version": "20261227",
+   "size": 106425422,
+   "sha256": "8d3c5a68b15f00646b0f594fb7042974ae9dc0b88fac0225844d706e13731b19",
+   "maxzoom": 14
+  },
+  {
+   "id": "veneto",
+   "name": "Veneto",
+   "group": "italia",
+   "bbox": [
+    10.62,
+    44.79,
+    13.11,
+    46.68
+   ],
+   "file": "veneto-20261227.pmtiles",
+   "version": "20261227",
+   "size": 160261818,
+   "sha256": "d5697b83f4ac32947686566661641fb7e612d0fa3815248f87c927f763975d6a",
+   "maxzoom": 14
+  },
+  {
+   "id": "friuli-venezia-giulia",
+   "name": "Friuli Venezia Giulia",
+   "group": "italia",
+   "bbox": [
+    12.32,
+    45.58,
+    13.92,
+    46.65
+   ],
+   "file": "friuli-venezia-giulia-20261227.pmtiles",
+   "version": "20261227",
+   "size": 89237119,
+   "sha256": "c044150ec75a303a7fd947a88541e829b04fae56cd759246a33ba69e6c09d7f8",
+   "maxzoom": 14
+  },
+  {
+   "id": "emilia-romagna",
+   "name": "Emilia-Romagna",
+   "group": "italia",
+   "bbox": [
+    9.19,
+    43.73,
+    12.76,
+    45.14
+   ],
+   "file": "emilia-romagna-20261227.pmtiles",
+   "version": "20261227",
+   "size": 153451269,
+   "sha256": "0dae2701a7dfab22783111b0f2d45858184052fd9f70765c40bac7f99866215d",
+   "maxzoom": 14
+  },
+  {
+   "id": "toscana",
+   "name": "Toscana",
+   "group": "italia",
+   "bbox": [
+    9.68,
+    42.23,
+    12.38,
+    44.48
+   ],
+   "file": "toscana-20261227.pmtiles",
+   "version": "20261227",
+   "size": 132112685,
+   "sha256": "122a6dbfaad6ed272ad2414a10abcc3fb2e59e7fc461a4b276f0bbe66f21657b",
+   "maxzoom": 14
+  },
+  {
+   "id": "umbria",
+   "name": "Umbria",
+   "group": "italia",
+   "bbox": [
+    11.89,
+    42.36,
+    13.27,
+    43.62
+   ],
+   "file": "umbria-20261227.pmtiles",
+   "version": "20261227",
+   "size": 50662961,
+   "sha256": "a234bb2264619f5ba1ac63587d60cd995b3afc207216e07b374e9944ab346c6e",
+   "maxzoom": 14
+  },
+  {
+   "id": "marche",
+   "name": "Marche",
+   "group": "italia",
+   "bbox": [
+    12.18,
+    42.68,
+    13.92,
+    43.97
+   ],
+   "file": "marche-20261227.pmtiles",
+   "version": "20261227",
+   "size": 56449111,
+   "sha256": "7658be39be71ddcd22eda6553ef6b116329d8ebcfb39a0e57594059dad561dcd",
+   "maxzoom": 14
+  },
+  {
+   "id": "lazio",
+   "name": "Lazio",
+   "group": "italia",
+   "bbox": [
+    11.44,
+    40.78,
+    14.03,
+    42.84
+   ],
+   "file": "lazio-20261227.pmtiles",
+   "version": "20261227",
+   "size": 93056080,
+   "sha256": "b69f08c7116a2d890e02f423c779448742c9e230b353eee7f5410464638b2f00",
+   "maxzoom": 14
+  },
+  {
+   "id": "abruzzo",
+   "name": "Abruzzo",
+   "group": "italia",
+   "bbox": [
+    13.01,
+    41.68,
+    14.79,
+    42.9
+   ],
+   "file": "abruzzo-20261227.pmtiles",
+   "version": "20261227",
+   "size": 98113982,
+   "sha256": "9870937cc20f3fccc67a9ef5a5140641b319e05333c2e68b847188c92de4e9c4",
+   "maxzoom": 14
+  },
+  {
+   "id": "molise",
+   "name": "Molise",
+   "group": "italia",
+   "bbox": [
+    13.94,
+    41.36,
+    15.17,
+    42.08
+   ],
+   "file": "molise-20261227.pmtiles",
+   "version": "20261227",
+   "size": 26473296,
+   "sha256": "d16d62e8448792d0c1e87da3d0639e2583a72d3d63cc978dd9a7844e38db8351",
+   "maxzoom": 14
+  },
+  {
+   "id": "campania",
+   "name": "Campania",
+   "group": "italia",
+   "bbox": [
+    13.76,
+    39.99,
+    15.81,
+    41.51
+   ],
+   "file": "campania-20261227.pmtiles",
+   "version": "20261227",
+   "size": 68991815,
+   "sha256": "f4646f650ed35157b63d54b44a68fb0dc4101b276aa27df68a1ce2674905f7b4",
+   "maxzoom": 14
+  },
+  {
+   "id": "puglia",
+   "name": "Puglia",
+   "group": "italia",
+   "bbox": [
+    14.93,
+    39.79,
+    18.53,
+    42.23
+   ],
+   "file": "puglia-20261227.pmtiles",
+   "version": "20261227",
+   "size": 59908118,
+   "sha256": "2bffa2114df22e12137fcd4419bb820e90d6855fa6122c5c85ef1c5cde02d69a",
+   "maxzoom": 14
+  },
+  {
+   "id": "basilicata",
+   "name": "Basilicata",
+   "group": "italia",
+   "bbox": [
+    15.33,
+    39.89,
+    16.87,
+    41.14
+   ],
+   "file": "basilicata-20261227.pmtiles",
+   "version": "20261227",
+   "size": 39795270,
+   "sha256": "e5982cf6c99298d1b133b8026450996ff2af5f32aa7c111a8222d19773fe51fb",
+   "maxzoom": 14
+  },
+  {
+   "id": "calabria",
+   "name": "Calabria",
+   "group": "italia",
+   "bbox": [
+    15.63,
+    37.91,
+    17.21,
+    40.15
+   ],
+   "file": "calabria-20261227.pmtiles",
+   "version": "20261227",
+   "size": 44852579,
+   "sha256": "2bc17fc1f586925db5473146c6d892a6eff89fa097a16c8d7f5ae179c0651b9d",
+   "maxzoom": 14
+  },
+  {
+   "id": "sicilia",
+   "name": "Sicilia",
+   "group": "italia",
+   "bbox": [
+    11.92,
+    35.49,
+    15.66,
+    38.82
+   ],
+   "file": "sicilia-20261227.pmtiles",
+   "version": "20261227",
+   "size": 64228136,
+   "sha256": "ed10de3f020ef8a3bd9af258e750e1d0218bd382fbb4db476f97ed45c41d2c99",
+   "maxzoom": 14
+  },
+  {
+   "id": "sardegna",
+   "name": "Sardegna",
+   "group": "italia",
+   "bbox": [
+    8.13,
+    38.85,
+    9.83,
+    41.32
+   ],
+   "file": "sardegna-20261227.pmtiles",
+   "version": "20261227",
+   "size": 57095855,
+   "sha256": "2dc740c9357e110004979b16ac27db2d3c5035c40d8ad116f91ed1fbf2cf3260",
+   "maxzoom": 14
+  },
+  {
+   "id": "svizzera-ticino-grigioni",
+   "name": "Svizzera · Ticino e Grigioni",
+   "group": "confine",
+   "bbox": [
+    8.38,
+    45.81,
+    10.5,
+    47.07
+   ],
+   "file": "svizzera-ticino-grigioni-20261227.pmtiles",
+   "version": "20261227",
+   "size": 113209284,
+   "sha256": "5ac050258383310a2fc45c5f93b32de6f9fdd28a254a2e2186c82b8024ba6f39",
+   "maxzoom": 14
+  },
+  {
+   "id": "svizzera-vallese",
+   "name": "Svizzera · Vallese",
+   "group": "confine",
+   "bbox": [
+    6.77,
+    45.85,
+    8.48,
+    46.66
+   ],
+   "file": "svizzera-vallese-20261227.pmtiles",
+   "version": "20261227",
+   "size": 68848170,
+   "sha256": "66277cac28ea7015fa2619eae9338f7afe4a76c3f84de29aa688475ba0532d6f",
+   "maxzoom": 14
+  },
+  {
+   "id": "austria-tirolo",
+   "name": "Austria · Tirolo",
+   "group": "confine",
+   "bbox": [
+    10.1,
+    46.65,
+    12.97,
+    47.75
+   ],
+   "file": "austria-tirolo-20261227.pmtiles",
+   "version": "20261227",
+   "size": 140550324,
+   "sha256": "417b22e1ed764900c880d12af5639e4c6a0000b6b9344e934e00e6af82728f21",
+   "maxzoom": 14
+  },
+  {
+   "id": "austria-carinzia",
+   "name": "Austria · Carinzia",
+   "group": "confine",
+   "bbox": [
+    12.65,
+    46.37,
+    15.07,
+    47.13
+   ],
+   "file": "austria-carinzia-20261227.pmtiles",
+   "version": "20261227",
+   "size": 91807987,
+   "sha256": "227557137f8c60d0da07fb2db1668b14a45d64d61b17cc2f02b0f36d82f8d225",
+   "maxzoom": 14
+  },
+  {
+   "id": "slovenia",
+   "name": "Slovenia",
+   "group": "confine",
+   "bbox": [
+    13.37,
+    45.42,
+    16.61,
+    46.88
+   ],
+   "file": "slovenia-20261227.pmtiles",
+   "version": "20261227",
+   "size": 349271011,
+   "sha256": "eb080a64adddf80ab765599b389168d861dce8212c4f610e18cd85acde54acac",
+   "maxzoom": 14
+  },
+  {
+   "id": "francia-savoia-alte-alpi",
+   "name": "Francia · Savoia e Alte Alpi",
+   "group": "confine",
+   "bbox": [
+    5.65,
+    44.1,
+    7.19,
+    46.41
+   ],
+   "file": "francia-savoia-alte-alpi-20261227.pmtiles",
+   "version": "20261227",
+   "size": 167907269,
+   "sha256": "c10c01d4ae3df854bb85f68f23907f441500b062de4351fa6080e5c04a52d701",
+   "maxzoom": 14
+  },
+  {
+   "id": "francia-alpi-marittime",
+   "name": "Francia · Alpi Marittime e Costa Azzurra",
+   "group": "confine",
+   "bbox": [
+    6.63,
+    43.48,
+    7.72,
+    44.36
+   ],
+   "file": "francia-alpi-marittime-20261227.pmtiles",
+   "version": "20261227",
+   "size": 36985603,
+   "sha256": "a4dbe5a188525b3c0a3db8cfc1c5c69327d8f2fb6ef2d7208acb6a6078bd3a7d",
+   "maxzoom": 14
+  }
+ ]
+}
